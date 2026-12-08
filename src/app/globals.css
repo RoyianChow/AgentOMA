@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AgentOMA Premium Design System & Stylesheet (Vanilla CSS)
+   AgentRx Premium Design System & Stylesheet (Vanilla CSS)
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -592,6 +592,12 @@ ul {
 .hero-description {
   font-size: 1.15rem;
   margin-bottom: 2.5rem;
+}
+
+.hero-demo-note {
+  margin-top: 1.25rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
 }
 
 .hero-actions {

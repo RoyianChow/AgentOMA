@@ -95,7 +95,7 @@ export default function EnrollTwoFactorPage() {
               <div className="form-label">1 · Add this account to your authenticator app</div>
               <p style={{ fontSize: "0.85rem", color: "var(--text-muted)", marginBottom: "0.5rem" }}>
                 In Google Authenticator / Aegis / 1Password choose &ldquo;enter a
-                setup key&rdquo; and paste this secret (account: AgentOMA, type:
+                setup key&rdquo; and paste this secret (account: AgentRx, type:
                 time-based):
               </p>
               <code style={{ display: "block", padding: "0.6rem", background: "var(--bg-tertiary)", borderRadius: "var(--radius-sm)", fontSize: "0.95rem", wordBreak: "break-all", userSelect: "all" }}>

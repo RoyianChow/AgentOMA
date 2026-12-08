@@ -29,22 +29,20 @@ The Notice appears ambiguous:
 
 ## 2. AgentOMA / AgentRx product naming
 
-**Status:** open — documentation and implementation-coordination blocker
+**Status:** resolved for product branding — 2026-12-08
 
 **Owner:** product lead
 
-The implemented repository, production-facing documentation, database role,
-and existing environment conventions use **AgentOMA**. The refreshed
-autonomous-pharmacy task briefs use **AgentRx** as their system name. No product
-rename decision or migration plan is recorded.
+**Decision:** the product owner explicitly requested that the project be renamed
+to **AgentRx**, with only minor changes for presentation. AgentRx is now the
+product name, replacing AgentOMA in current user-facing copy, metadata, and
+product documentation.
 
-**Current safe interpretation:** AgentRx is the autonomous-pharmacy program
-label only. Agents must not rename the production app, packages, routes,
-database roles, environment variables, deployed services, or user-facing copy.
-
-**Decision required:** either confirm that AgentRx is only a program codename,
-or approve a separately scoped rename plan that inventories every technical,
-operational, and user-facing identifier before any change.
+**Scope:** retain the existing `RoyianChow/AgentOMA` repository URL,
+`agent-oma.vercel.app` deployment URL, routes, database roles, environment
+variables, auth/session identifiers, and deployment configuration. Historical
+evidence retains its original names, hashes, and dates. Clinical, billing,
+database, and production-readiness gates remain unchanged.
 
 ## 3. Referenced deep-research report
 

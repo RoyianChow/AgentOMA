@@ -15,16 +15,15 @@ export default function Home() {
                 backgroundColor: "var(--accent)",
                 display: "inline-block"
               }}></span>
-              Clinical Decision Support
+              Pharmacist-led care · Ontario
             </div>
             <h1 className="hero-title">
-              Empowering Pharmacists & patients via <span>AgentOMA</span>
+              More time for care.<br /><span>AgentRx.</span>
             </h1>
             <p className="hero-description">
-              AgentOMA is an intelligent minor ailments triaging platform.
-              It enables patients to perform structured clinical assessments,
-              applies clinical safety validation, and generates AI decision suggestions
-              for pharmacists to streamline minor ailment consultations.
+              One connected workflow for minor-ailment care — from private
+              patient intake to pharmacist review, documentation, and follow-up.
+              Built to support the pharmacy team at every step.
             </p>
             <div className="hero-actions">
               <Link href="/demo" className="btn btn-accent btn-lg">
@@ -40,7 +39,7 @@ export default function Home() {
                 >
                   <path d="m8 5 11 7-11 7V5Z" />
                 </svg>
-                Try Guided Demo
+                Explore the 3-minute demo
               </Link>
               <Link href="/sign-in" className="btn btn-secondary btn-lg">
                 Pharmacist Sign In
@@ -58,6 +57,9 @@ export default function Home() {
                 </svg>
               </Link>
             </div>
+            <p className="hero-demo-note">
+              Pilot preview · Synthetic demo · No sign-in required
+            </p>
           </div>
 
           <div className="hero-visual">
@@ -69,10 +71,10 @@ export default function Home() {
                     width: "12px",
                     height: "12px",
                     borderRadius: "50%",
-                    backgroundColor: "var(--danger)",
+                    backgroundColor: "var(--accent)",
                     display: "inline-block"
                   }}></span>
-                  <span style={{ fontWeight: 700, fontSize: "0.9rem" }}>Assessment #4192</span>
+                  <span style={{ fontWeight: 700, fontSize: "0.9rem" }}>One visit, connected</span>
                 </div>
                 <div className="hero-card-ai-indicator">
                   <svg
@@ -85,18 +87,18 @@ export default function Home() {
                   >
                     <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
                   </svg>
-                  AgentOMA AI
+                  AgentRx · Demo
                 </div>
               </div>
 
               <div className="hero-card-item">
-                <div style={{ fontSize: "0.75rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>Patient</div>
-                <div style={{ fontWeight: 600, fontSize: "0.9rem" }}>Sarah Jenkins, 28 F</div>
+                <div style={{ fontSize: "0.75rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>01 · Patient intake</div>
+                <div style={{ fontWeight: 600, fontSize: "0.9rem" }}>A short handoff code. No identifying details.</div>
               </div>
 
               <div className="hero-card-item">
-                <div style={{ fontSize: "0.75rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>Suspected Ailment</div>
-                <div style={{ fontWeight: 600, fontSize: "0.9rem", color: "var(--primary)" }}>Allergic Rhinitis (Allergies)</div>
+                <div style={{ fontSize: "0.75rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>02 · Pharmacist review</div>
+                <div style={{ fontWeight: 600, fontSize: "0.9rem", color: "var(--primary)" }}>Consent, findings, and a care plan in one record.</div>
               </div>
 
               <div style={{
@@ -113,9 +115,10 @@ export default function Home() {
                     <circle cx="12" cy="12" r="10"/>
                     <path d="m9 12 2 2 4-4"/>
                   </svg>
-                  AI SUGGESTED TRIAGE: SELF-CARE
+                  03 · FOLLOW THROUGH
                 </div>
-                Symptoms compatible with seasonal pollen allergies. Recommend OTC Cetirizine (10mg daily) and Fluticasone nasal spray. No red flags detected.
+                A claim draft for hand-entry, a visible follow-up plan, and a
+                reviewable history. The pharmacist stays in control.
               </div>
             </div>
           </div>
@@ -126,10 +129,10 @@ export default function Home() {
       <section id="how-it-works" className="features">
         <div className="container">
           <div className="section-header">
-            <h2>How AgentOMA Works</h2>
+            <h2>From the first question to the follow-up.</h2>
             <p>
-              An intelligent, triaged clinical pathway bridging the gap between
-              patient self-assessment and pharmacist-led care.
+              AgentRx connects the work around the consultation, so the pharmacy
+              team can keep the patient at the centre.
             </p>
           </div>
 
@@ -153,10 +156,11 @@ export default function Home() {
                   <line x1="10" y1="9" x2="8" y2="9" />
                 </svg>
               </div>
-              <h3>1. Smart Assessment</h3>
+              <h3>1. Prepare the visit</h3>
               <p>
-                Patients complete a step-by-step questionnaire detailing their age, duration of symptoms,
-                and specific indicators, designed with dynamic clinical validation.
+                Patients answer guided questions on their own phone and bring a
+                short code to the counter. The intake asks for no name, birth
+                date, or health card.
               </p>
             </div>
 
@@ -175,10 +179,11 @@ export default function Home() {
                   <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
                 </svg>
               </div>
-              <h3>2. AI Clinical Triage</h3>
+              <h3>2. Support the pharmacist</h3>
               <p>
-                AgentOMA&apos;s AI analyzes assessments instantly, running safety checks
-                for Red Flag indicators, calculating severity, and preparing treatment pathways.
+                The pharmacist reviews the intake, performs the assessment, and
+                documents consent, findings, and the care plan in a structured
+                workspace.
               </p>
             </div>
 
@@ -197,10 +202,11 @@ export default function Home() {
                   <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
                 </svg>
               </div>
-              <h3>3. Pharmacist Triage</h3>
+              <h3>3. Keep care connected</h3>
               <p>
-                Pharmacists review pre-analyzed files in a modern dashboard,
-                validating recommended paths, prescribing OTC medications, or referring to GPs.
+                Claim drafts, follow-up plans, and record history stay connected
+                to the visit. Claims are handed off to dispensing software for
+                manual entry.
               </p>
             </div>
           </div>
@@ -211,14 +217,15 @@ export default function Home() {
       <section className="cta-section">
         <div className="container">
           <div className="cta-box">
-            <h2>Ready to streamline minor ailment consultations?</h2>
+            <h2>See the whole visit in three minutes.</h2>
             <p>
-              Explore the complete workflow with synthetic information, or sign
-              in to the protected portal as an invited pharmacy team member.
+              Explore five guided stages with a made-up visit. AgentRx is a
+              pilot build; this preview does not provide clinical care or
+              submit claims.
             </p>
             <div className="hero-actions" style={{ display: "inline-flex" }}>
               <Link href="/demo" className="btn btn-primary btn-lg">
-                Try the Guided Demo
+                Explore AgentRx
               </Link>
               <Link href="/sign-in" className="btn btn-secondary btn-lg">
                 Pharmacist Sign In

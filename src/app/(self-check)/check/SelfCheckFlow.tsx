@@ -38,10 +38,10 @@ const PROGRESS_BY_PHASE: Partial<
 function BrandHeader() {
   return (
     <header className={styles.topbar}>
-      <div className={styles.brand} aria-label="AgentOMA self-check beta">
+      <div className={styles.brand} aria-label="AgentRx self-check beta">
         <span className={styles.brandMark} aria-hidden="true" />
         <span className={styles.brandText}>
-          <span className={styles.brandName}>AgentOMA</span>
+          <span className={styles.brandName}>AgentRx</span>
           <span className={styles.brandProduct}>Ontario self-check</span>
         </span>
         <span className={styles.betaBadge}>Beta</span>

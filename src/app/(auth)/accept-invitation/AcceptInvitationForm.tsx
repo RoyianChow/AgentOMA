@@ -49,7 +49,7 @@ export default function AcceptInvitationForm({ token }: { token: string }) {
   return (
     <div style={{ maxWidth: "420px", margin: "6rem auto", padding: "0 1.5rem" }}>
       <div className="detail-section-card" style={{ padding: "2rem" }}>
-        <h1 style={{ fontSize: "1.4rem", marginBottom: "0.5rem" }}>Join your pharmacy on AgentOMA</h1>
+        <h1 style={{ fontSize: "1.4rem", marginBottom: "0.5rem" }}>Join your pharmacy on AgentRx</h1>
         <p style={{ color: "var(--text-muted)", fontSize: "0.9rem", marginBottom: "1.5rem" }}>
           Choose the name colleagues will see and a password (12+ characters).
         </p>

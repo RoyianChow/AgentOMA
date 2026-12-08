@@ -110,14 +110,14 @@ export default function SignInPage() {
         <div className={styles.brand}>
           <Image
             src="/logo.png"
-            alt="AgentOMA"
+            alt="AgentRx"
             width={48}
             height={48}
             className={styles.brandMark}
             priority
           />
           <div>
-            <span className={styles.brandName}>AgentOMA</span>
+            <span className={styles.brandName}>AgentRx</span>
             <span className={styles.brandSub}>Pharmacist Portal</span>
           </div>
         </div>

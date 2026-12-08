@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import SelfCheckFlow from "./SelfCheckFlow";
 
 export const metadata: Metadata = {
-  title: "Minor ailment self-check | AgentOMA",
+  title: "Minor ailment self-check | AgentRx",
   description:
     "A private, pharmacy-agnostic self-check to prepare for a conversation with an Ontario pharmacist.",
   robots: {

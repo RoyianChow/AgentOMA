@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Sign in — AgentOMA Pharmacist Portal",
+  title: "Sign in — AgentRx Pharmacist Portal",
 };
 
 // Bare auth shell — sign-in, TOTP enrollment, invitation acceptance. No site

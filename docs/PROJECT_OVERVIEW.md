@@ -1,4 +1,4 @@
-# AgentOMA project overview
+# AgentRx project overview
 
 **Status snapshot:** 2026-08-26
 
@@ -28,7 +28,7 @@ migration or synthetic fixture writes. Task 02 remains blocked on a new exact
 candidate and G1-D, successful predecessor/restart proof, S27, independent Task
 11 review, recovery, G1-L, live parity, and G4.
 
-AgentOMA supports Ontario pharmacy minor-ailment services. The Ministry of Health Executive Officer Notice effective July 1, 2026 is the source of truth for covered ailment groups, claim maximums, fees, PINs, and billing rules. See [`COMPLIANCE.md`](COMPLIANCE.md) for traceability and [`NEXT_STEPS.md`](NEXT_STEPS.md) for the remaining go-live work.
+AgentRx supports Ontario pharmacy minor-ailment services. The Ministry of Health Executive Officer Notice effective July 1, 2026 is the source of truth for covered ailment groups, claim maximums, fees, PINs, and billing rules. See [`COMPLIANCE.md`](COMPLIANCE.md) for traceability and [`NEXT_STEPS.md`](NEXT_STEPS.md) for the remaining go-live work.
 
 ## Product surfaces
 
@@ -141,7 +141,7 @@ intake or ask the patient to restart from the pharmacy QR code.
 The server resolves the prescriber from the authenticated session and pins every
 read/write to the server-configured `PHARMACY_ID`. It derives a read-only
 `claim_draft` from seeded reference data and shows it for hand-entry into
-dispensing software. AgentOMA does **not** submit claims to HNS.
+dispensing software. AgentRx does **not** submit claims to HNS.
 
 The merged P0-C completion boundary validates the inspected public-service
 identifier and card fields, self/family attestation, structured
@@ -224,10 +224,12 @@ The maintained
 compares all fourteen contracts with the repository and records the current
 safe execution order. It grants no implementation or production authority.
 
-The task briefs use **AgentRx** as their program/system label. The implemented
-repository remains **AgentOMA** until the product lead resolves the naming
-question in [`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md). Do not infer a package,
-route, environment, or product rename from the briefs.
+The product owner approved **AgentRx** as the product name on 2026-12-08,
+aligning the public brand with the task briefs' program/system label. This
+branding update leaves repository/deployment URLs, routes, database roles,
+environment variables, and other operational identifiers unchanged. See the
+[naming decision](OPEN_QUESTIONS.md#2-agentoma--agentrx-product-naming). Historical
+verification evidence and release gates retain their original scope and dates.
 
 ## Security and authorization
 

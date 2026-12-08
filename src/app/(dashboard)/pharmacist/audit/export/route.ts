@@ -48,7 +48,7 @@ async function pdfOf(rows: AuditRecord[]): Promise<ArrayBuffer> {
   doc.setFont("helvetica", "bold");
   doc.setFontSize(18);
   doc.setTextColor(99, 102, 241);
-  doc.text("AgentOMA — Ministry Audit Report", 14, 16);
+  doc.text("AgentRx — Ministry Audit Report", 14, 16);
 
   doc.setFont("helvetica", "normal");
   doc.setFontSize(9);
@@ -157,7 +157,7 @@ export async function GET(request: NextRequest) {
     return new NextResponse(await pdfOf(rows), {
       headers: {
         "Content-Type": "application/pdf",
-        "Content-Disposition": `attachment; filename="agentoma-audit-${stamp}.pdf"`,
+        "Content-Disposition": `attachment; filename="agentrx-audit-${stamp}.pdf"`,
         "Cache-Control": "private, no-store",
       },
     });
@@ -165,7 +165,7 @@ export async function GET(request: NextRequest) {
   return new NextResponse(csvOf(rows), {
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
-      "Content-Disposition": `attachment; filename="agentoma-audit-${stamp}.csv"`,
+      "Content-Disposition": `attachment; filename="agentrx-audit-${stamp}.csv"`,
       "Cache-Control": "private, no-store",
     },
   });

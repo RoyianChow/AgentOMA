@@ -52,13 +52,13 @@ export default function Navbar() {
         <Link href="/" className="navbar-logo">
           <Image
             src="/logo.png"
-            alt="AgentOMA"
+            alt="AgentRx"
             width={28}
             height={28}
             priority
             style={{ objectFit: "contain" }}
           />
-          <span>AgentOMA</span>
+          <span>AgentRx</span>
         </Link>
 
         <div

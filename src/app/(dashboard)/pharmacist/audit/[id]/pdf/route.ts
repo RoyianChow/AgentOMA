@@ -37,7 +37,7 @@ async function pdfOf(rec: AuditRecordDetail): Promise<ArrayBuffer> {
   doc.setFont("helvetica", "bold");
   doc.setFontSize(16);
   doc.setTextColor(13, 148, 136);
-  doc.text("AgentOMA — Assessment Record", left, 18);
+  doc.text("AgentRx — Assessment Record", left, 18);
 
   doc.setFont("helvetica", "normal");
   doc.setFontSize(9);
@@ -311,7 +311,7 @@ export async function GET(
   return new NextResponse(await pdfOf(record), {
     headers: {
       "Content-Type": "application/pdf",
-      "Content-Disposition": 'attachment; filename="agentoma-assessment-record.pdf"',
+      "Content-Disposition": 'attachment; filename="agentrx-assessment-record.pdf"',
       "Cache-Control": "private, no-store",
     },
   });
