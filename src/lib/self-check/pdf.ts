@@ -142,7 +142,7 @@ export function renderSelfCheckPdf(
     doc.setFont("helvetica", "bold");
     doc.setFontSize(compact ? 10 : 14);
     setText(doc, COLOURS.green);
-    doc.text("AgentOMA", wordmarkX, compact ? 14 : 18);
+    doc.text("AgentRx", wordmarkX, compact ? 14 : 18);
 
     if (!compact) {
       doc.setFont("helvetica", "normal");
@@ -329,7 +329,7 @@ export function renderSelfCheckPdf(
 
     doc.setFontSize(6.5);
     setText(doc, COLOURS.muted);
-    doc.text(`AgentOMA  |  Page ${pageNumber} of ${pageCount}`, PAGE_MARGIN, pageHeight - 5.5);
+    doc.text(`AgentRx  |  Page ${pageNumber} of ${pageCount}`, PAGE_MARGIN, pageHeight - 5.5);
     doc.text("Generated privately in your browser", pageWidth - PAGE_MARGIN, pageHeight - 5.5, {
       align: "right",
     });
@@ -394,8 +394,8 @@ export async function downloadSelfCheckPdf(
 
   const filename =
     summary.kind === "pre_visit"
-      ? "agentoma-pre-visit-self-check.pdf"
-      : "agentoma-self-check-advisory.pdf";
+      ? "agentrx-pre-visit-self-check.pdf"
+      : "agentrx-self-check-advisory.pdf";
   doc.save(filename);
 }
 

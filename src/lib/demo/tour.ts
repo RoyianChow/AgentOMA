@@ -85,14 +85,14 @@ export const DEMO_STAGES: ReadonlyArray<DemoStage> = [
     status: "Documentation in progress",
     fields: [
       { label: "Loaded from", value: "Reference code PNK-24" },
-      { label: "Assessment", value: "Pharmacist verifies the self-diagnosis" },
+      { label: "Assessment", value: "Pharmacist performs their own assessment" },
       { label: "Consent", value: "Method, giver, and time recorded" },
       { label: "Authorization", value: "Session, role, and pharmacy re-checked" },
     ],
     result:
       "One structured record captures consent, assessment findings, and the care plan.",
     callout:
-      "The self-check speeds the visit; it never replaces the pharmacist. The real server action re-verifies authorization — the navigation proxy is never an access boundary.",
+      "The patient brings the context; the pharmacist makes the clinical decisions. Access to the real assessment workspace is restricted to the authorized pharmacy team.",
   },
   {
     id: "claim",
@@ -113,7 +113,7 @@ export const DEMO_STAGES: ReadonlyArray<DemoStage> = [
     result:
       "A read-only draft is prepared for hand-entry; nothing is submitted to HNS.",
     callout:
-      "AgentOMA prepares and stores a draft for hand-entry into dispensing software — it does not submit a claim or guarantee payment. The patient may fill any prescription at the pharmacy of their choice.",
+      "AgentRx prepares and stores a draft for hand-entry into dispensing software — it does not submit a claim or guarantee payment. The patient may fill any prescription at the pharmacy of their choice.",
   },
   {
     id: "follow-up",

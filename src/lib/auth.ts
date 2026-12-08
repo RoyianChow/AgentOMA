@@ -102,7 +102,7 @@ export const auth = betterAuth({
     // sign-in challenge for enrolled users and handles attempt lockout
     // (failed_verification_count / locked_until).
     twoFactor({
-      issuer: "AgentOMA",
+      issuer: "AgentRx",
       // Pharmacy terminals are shared machines: cap "trust this device" at 8h
       // (a shift) instead of the 30-day default. The sign-in UI additionally
       // never offers the trust-device option.

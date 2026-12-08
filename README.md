@@ -1,12 +1,44 @@
-# AgentOMA
+# AgentRx
 
-AgentOMA is a Next.js platform for Ontario pharmacies to conduct publicly funded minor-ailment assessments. It deliberately separates a zero-PHI patient kiosk from an authenticated pharmacist portal that handles clinical and billing records.
+AgentRx is a Next.js platform for Ontario pharmacies to conduct publicly funded minor-ailment assessments. It deliberately separates a zero-PHI patient kiosk from an authenticated pharmacist portal that handles clinical and billing records.
 
 > This is an authenticated pilot build, not a production-ready clinical service. P0-C migration `0018` remains gated. The current sandbox build and production-invariance checks pass, but their exact candidates still require independent review; Task 04/06 synthetic capabilities have no production authority. Start with the status documents below.
 
 Visitors can explore the workflow safely at `/demo`. The guided tour uses
 synthetic, in-memory content only; it does not sign into the portal, write to
 the database, derive billing codes, or submit anything to HNS.
+
+## Presenting AgentRx
+
+For conversations at the [FounderFuel Toronto Info Session](https://luma.com/uxx6x273),
+start with the pharmacy workflow and use the [guided demo](https://agent-oma.vercel.app/demo).
+The existing deployment URL is unchanged by the product rename.
+
+**60-second introduction**
+
+> AgentRx helps Ontario pharmacies organize minor-ailment care, from patient
+> intake to pharmacist documentation and follow-up. A patient answers questions
+> on their phone without providing identifying information, then hands a short
+> code to the pharmacist. The pharmacist stays responsible for the assessment
+> and care plan. The workflow connects that record to a claim draft for manual
+> entry, a follow-up plan, and a reviewable history. The goal is to reduce the
+> administrative work around pharmacy care while keeping professional judgment
+> and privacy central. Today this is an authenticated pilot build, with a
+> synthetic public demo; it is not a production-ready clinical service. The
+> next step is validating the workflow with pharmacists and clearing the
+> remaining clinical and operational release gates.
+
+**Three-minute walkthrough — stay in `/demo`**
+
+| Time | Show | Explain |
+|---|---|---|
+| 0:00–0:20 | Demo introduction | This is a synthetic, read-only example; nothing is saved. |
+| 0:20–0:50 | Walk-in self-check | Patient answers become a handoff code without collecting identity. |
+| 0:50–1:30 | Pharmacist review | The pharmacist performs the assessment and documents consent, findings, and the care plan. |
+| 1:30–2:00 | Claim handoff | A draft supports manual entry into dispensing software; AgentRx does not submit claims or guarantee payment. |
+| 2:00–2:25 | Follow-up | A visible plan tracks contact attempts and the documented outcome. |
+| 2:25–2:50 | Audit & governance | Corrections preserve history, and records remain reviewable. |
+| 2:50–3:00 | Close | Ask which part of the workflow most needs validation with pharmacy teams. |
 
 ## Documentation
 

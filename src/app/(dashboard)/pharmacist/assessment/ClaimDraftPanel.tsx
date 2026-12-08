@@ -41,7 +41,7 @@ export default function ClaimDraftPanel({ result }: { result: ClaimResult }) {
         <p className="claim-panel-note">
           The assessment itself has been recorded. No claim draft was created, and nothing was
           submitted to HNS. HNS adjudication remains authoritative for any claim submitted outside
-          AgentOMA.
+          AgentRx.
         </p>
       </div>
     );

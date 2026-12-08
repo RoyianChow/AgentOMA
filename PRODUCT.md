@@ -22,7 +22,7 @@ orientation status, audit review, retention, export, and governance evidence.
 
 ## Product Purpose
 
-AgentOMA helps an Ontario pharmacy conduct and document publicly funded
+AgentRx helps an Ontario pharmacy conduct and document publicly funded
 minor-ailment services. It turns a zero-PHI patient intake into a
 pharmacist-reviewed clinical record, follow-up plan, and defensible claim draft.
 Success means the pharmacist can complete the workflow efficiently without the
@@ -35,13 +35,13 @@ decision, or claim submission.
 
 ## Positioning
 
-AgentOMA is an Ontario-specific, pharmacist-supervised workflow rather than a
+AgentRx is an Ontario-specific, pharmacist-supervised workflow rather than a
 generic telehealth form or autonomous diagnostic system. Its differentiator is
 the combination of zero-PHI public intake, regulated pharmacist review,
 reference-derived claim drafting, required follow-up, and an immutable record
 that can withstand post-payment review.
 
-AgentOMA does not submit claims to HNS. It prepares a read-only draft for
+AgentRx does not submit claims to HNS. It prepares a read-only draft for
 hand-entry into the pharmacy's dispensing software.
 
 ## Operating Context
@@ -80,8 +80,10 @@ hand-entry into the pharmacy's dispensing software.
 
 ## Brand Commitments
 
-The product name is **AgentOMA**. **AgentRx** is a roadmap/program label and is
-not the live product name.
+The product name is **AgentRx**, following the product owner's explicit rename
+request on 2026-12-08. This is a presentation and branding change. Existing
+repository/deployment URLs and operational identifiers remain unchanged; see
+the [naming decision](docs/OPEN_QUESTIONS.md#2-agentoma--agentrx-product-naming).
 
 The product voice is quiet, exact, calm, and candid about uncertainty. It never
 overstates diagnosis, eligibility, payment, successful handoff, or professional

@@ -26,7 +26,7 @@ export async function GET(
       headers: {
         "Content-Type": "application/json; charset=utf-8",
         "Content-Disposition":
-          'attachment; filename="agentoma-patient-record.json"',
+          'attachment; filename="agentrx-patient-record.json"',
         "Cache-Control": "no-store, private",
       },
     });

@@ -33,9 +33,9 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AgentOMA - AI-Powered Minor Ailments Triaging",
+  title: "AgentRx — More time for pharmacy care",
   description:
-    "Advanced assessment and triage platform connecting patients with pharmacists for efficient minor ailment care.",
+    "A pharmacist-supervised workflow for Ontario minor-ailment care, from private patient intake to documentation and follow-up. Explore the guided demo.",
 };
 
 // Root layout owns ONLY <html>, <body>, fonts, and globals.css. Header/footer

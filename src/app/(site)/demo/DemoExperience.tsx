@@ -75,10 +75,10 @@ export default function DemoExperience() {
     <div className={styles.page}>
       <section className={styles.hero}>
         <div className={styles.heroCopy}>
-          <span className={styles.eyebrow}>Interactive product tour</span>
+          <span className={styles.eyebrow}>AgentRx · 3-minute product tour</span>
           <h1>See a pharmacy visit move from phone to follow-up.</h1>
           <p className={styles.heroLede}>
-            Follow one made-up walk-in visit through AgentOMA—from a private
+            Follow one made-up walk-in visit through AgentRx—from a private
             patient handoff to the pharmacist&apos;s defensible record. No account
             is needed, and nothing in this tour is saved.
           </p>
@@ -160,7 +160,7 @@ export default function DemoExperience() {
           </p>
         </div>
 
-        <div className={styles.tour} aria-label="AgentOMA guided demo">
+        <div className={styles.tour} aria-label="AgentRx guided demo">
           <nav
             className={styles.stageRail}
             aria-label="Demo stages"
@@ -230,7 +230,7 @@ export default function DemoExperience() {
                   <span />
                   <span />
                 </div>
-                <span>AgentOMA · Synthetic workspace</span>
+                <span>AgentRx · Synthetic workspace</span>
                 <span className={styles.windowStage}>0{stageIndex + 1}</span>
               </div>
 
