@@ -20,19 +20,19 @@
   "changedFields": {
     "runtimeTraceFileCount": {
       "before": 904,
-      "after": 783
+      "after": 774
     },
     "runtimeTraceFilesHash": {
       "before": "5ca8afb424f50df386ca9bcb35383aa3c52d03d8af7c317286e8846d9c8ec010",
-      "after": "5c4590298e120936426bdaef0cd41458c5e6c9ab983f1500beb80c8212f383c5"
+      "after": "50e91521c37bc83647395d249c51702fb399739ca6c782849c8877e039002843"
     },
     "portableRuntimeTraceFileCount": {
       "before": 900,
-      "after": 779
+      "after": 770
     },
     "portableRuntimeTraceFilesHash": {
       "before": "694f3e62dbfc5f0593e866ed0c73433ba214980b21d095cd8f8a37ef3e34aa55",
-      "after": "4c45325d11e9c1248c3b078a56368a5e36a5477287931438e20c6a6f78efe959"
+      "after": "4b7585dea3908b667a01429d1c2edd5e4eb2f8098555b592385c5831309c1c11"
     },
     "requiredServerFileCount": {
       "before": 17,
@@ -55,7 +55,7 @@
       "package.json sandbox:* scripts",
       "lockfile workspace registration and sandbox workspace/link package entries"
     ],
-    "installation": "npm ci --ignore-scripts --no-audit --no-fund in both copies",
+    "installation": "Clean npm ci --ignore-scripts using task-local npm 11.21.3 in both Windows copies. No global npm changes.",
     "build": "npm run build in both copies with SKIP_ENV_VALIDATION=1 and NEXT_PUBLIC_APP_URL=http://localhost:3000; no live credentials",
     "verifiedIdenticalInputFileCount": 208,
     "verifiedInputManifestSha256": "4c23dbaa94e96a59f73eb8e831ebdade145062b5529632c31e6d598ee6fd5e95",
@@ -67,10 +67,10 @@
     "appPathCount": 25,
     "appPathsHash": "66ad3ca3b67e94e1e12b1f69343d79a9d4fb3a0746d16bcb94aa9730ef43692f",
     "routeShapeHash": "c8ec09f7f485a712590adc0137229c11a664253e10c1643fe1ad11f36ac31ff9",
-    "runtimeTraceFileCount": 783,
-    "runtimeTraceFilesHash": "5c4590298e120936426bdaef0cd41458c5e6c9ab983f1500beb80c8212f383c5",
-    "portableRuntimeTraceFileCount": 779,
-    "portableRuntimeTraceFilesHash": "4c45325d11e9c1248c3b078a56368a5e36a5477287931438e20c6a6f78efe959",
+    "runtimeTraceFileCount": 774,
+    "runtimeTraceFilesHash": "50e91521c37bc83647395d249c51702fb399739ca6c782849c8877e039002843",
+    "portableRuntimeTraceFileCount": 770,
+    "portableRuntimeTraceFilesHash": "4b7585dea3908b667a01429d1c2edd5e4eb2f8098555b592385c5831309c1c11",
     "requiredServerFileCount": 18,
     "requiredServerFilesHash": "31f8ca7c5c0a0c34d713cf18139b3ebe3b32170426b153c45bce647768412ca8",
     "productionDependenciesHash": "9714dba646dfae4cfc6791953fb121b7afdb9e5f5c7b34932449a46a494fb061",
@@ -81,10 +81,10 @@
     "appPathCount": 25,
     "appPathsHash": "66ad3ca3b67e94e1e12b1f69343d79a9d4fb3a0746d16bcb94aa9730ef43692f",
     "routeShapeHash": "c8ec09f7f485a712590adc0137229c11a664253e10c1643fe1ad11f36ac31ff9",
-    "runtimeTraceFileCount": 783,
-    "runtimeTraceFilesHash": "5c4590298e120936426bdaef0cd41458c5e6c9ab983f1500beb80c8212f383c5",
-    "portableRuntimeTraceFileCount": 779,
-    "portableRuntimeTraceFilesHash": "4c45325d11e9c1248c3b078a56368a5e36a5477287931438e20c6a6f78efe959",
+    "runtimeTraceFileCount": 774,
+    "runtimeTraceFilesHash": "50e91521c37bc83647395d249c51702fb399739ca6c782849c8877e039002843",
+    "portableRuntimeTraceFileCount": 770,
+    "portableRuntimeTraceFilesHash": "4b7585dea3908b667a01429d1c2edd5e4eb2f8098555b592385c5831309c1c11",
     "requiredServerFileCount": 18,
     "requiredServerFilesHash": "31f8ca7c5c0a0c34d713cf18139b3ebe3b32170426b153c45bce647768412ca8",
     "productionDependenciesHash": "9714dba646dfae4cfc6791953fb121b7afdb9e5f5c7b34932449a46a494fb061",
@@ -119,20 +119,11 @@
     "/sign-in"
   ],
   "requiredFileChange": "Next.js 16.5.1 adds .next/server/preview-props.json. Removing only this entry reproduces the previous 17-file requiredServerFilesHash.",
-  "cleanInstallTraceNote": "Clean npm ci includes the platform-neutral optional Sharp WASM fallback and @emnapi/runtime. Both copies contain the same nine additional portable entries versus the initial incremental installation. No trace exclusions or comparator rules changed.",
+  "cleanInstallTraceNote": "The older local npm 11.2.0 installed nine extraneous Sharp WASM/@emnapi runtime trace files. Clean installs with npm 11.21.3 correctly omit those optional packages in both production and sandbox-free copies. Linux Node 24.23.0/npm 11.21.3 independently reproduces the same 770 portable files and hash. Native-platform files differ as expected and are handled by the existing filter. No trace exclusions or comparator rules changed.",
   "portableRuntimeTraceFiles": [
-    "../node_modules/@emnapi/runtime/dist/emnapi.cjs.js",
-    "../node_modules/@emnapi/runtime/dist/emnapi.cjs.min.js",
-    "../node_modules/@emnapi/runtime/index.js",
-    "../node_modules/@emnapi/runtime/package.json",
     "../node_modules/@img/colour/color.cjs",
     "../node_modules/@img/colour/index.cjs",
     "../node_modules/@img/colour/package.json",
-    "../node_modules/@img/sharp-wasm32/index.cjs",
-    "../node_modules/@img/sharp-wasm32/lib/sharp-wasm32-0.35.6.node.js",
-    "../node_modules/@img/sharp-wasm32/lib/sharp-wasm32-0.35.6.node.wasm",
-    "../node_modules/@img/sharp-wasm32/package.json",
-    "../node_modules/@img/sharp-wasm32/versions.json",
     "../node_modules/@next/env/dist/index.js",
     "../node_modules/@next/env/package.json",
     "../node_modules/@swc/helpers/cjs/_interop_require_default.cjs",
@@ -902,5 +893,22 @@
     "../node_modules/styled-jsx/style.js"
   ],
   "containsSecretValues": false,
-  "containsPhi": false
+  "containsPhi": false,
+  "linuxVerification": {
+    "node": "v24.23.0",
+    "npm": "11.21.3",
+    "productionBuild": "PASS",
+    "portableRuntimeTraceFileCount": 770,
+    "portableRuntimeTraceFilesHash": "4b7585dea3908b667a01429d1c2edd5e4eb2f8098555b592385c5831309c1c11",
+    "runtimeTraceFileCount": 779,
+    "runtimeTraceFilesHash": "fd9a5bd2873e0b7798bbafc9322132cf6981856a88fae9338d9c62cf361208af",
+    "requiredServerFileCount": 18,
+    "requiredServerFilesHash": "31f8ca7c5c0a0c34d713cf18139b3ebe3b32170426b153c45bce647768412ca8",
+    "routesEqual": true,
+    "sandboxMarkersFound": false,
+    "sandboxFreeControlBuild": "PASS",
+    "sandboxFreeControlFullTraceEqual": true,
+    "sandboxFreeControlRequiredFilesEqual": true,
+    "sandboxFreeControlRoutesEqual": true
+  }
 }
