@@ -30,8 +30,8 @@ export default function EnrollTwoFactorPage() {
     setBusy(true);
     setError(null);
     try {
-      const res = await authClient.twoFactor.enable({ password });
-      if (res.error) {
+      const res = await authClient.twoFactor.enable({ password, method: "totp" });
+      if (res.error || res.data?.method !== "totp") {
         setError("Could not start enrollment. Check your password and try again.");
         return;
       }

@@ -57,10 +57,10 @@ Next.js route groups isolate layouts without changing URLs:
 
 | Concern | Current choice |
 |---|---|
-| Framework | Next.js 16.3.3 App Router, React 19, strict TypeScript |
+| Framework | Next.js 16.5.1 App Router, React 19, strict TypeScript |
 | Database | Supabase Postgres in `ca-central-1` |
 | ORM and migrations | Drizzle ORM; file-based migrations only |
-| Authentication | better-auth 1.6 with Drizzle, email/password, TOTP, database sessions and rate limits |
+| Authentication | better-auth 1.7 with Drizzle, email/password, TOTP, database sessions and rate limits |
 | Validation | Zod and `@t3-oss/env-nextjs` |
 | Tests | Vitest; from-zero database tests use Docker Postgres on port 5433; the separately gated predecessor/restart harness uses port 5434 and a disposable named volume |
 | Exports | Server-rendered claim handoff, audit CSV/PDF, assessment-record PDF; browser-generated public self-check PDF |
