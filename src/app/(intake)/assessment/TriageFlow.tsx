@@ -13,6 +13,8 @@ import {
   type AilmentId,
   type TriageOption,
 } from "@/config/triage";
+import { AILMENT_GROUP_CODES } from "@/config/ailment-group-codes";
+import { intakeTrail, recordsAnswer } from "@/lib/intake-history";
 import { createIntakeSession, logTriageExit } from "./actions";
 import styles from "./TriageFlow.module.css";
 
@@ -50,7 +52,7 @@ type PriorCount = 0 | 1 | 2 | 3 | -1;
 type ExistingRx = "none" | "refillable" | "other_prescriber" | "unsure";
 
 interface Props {
-  claimMaximums: Record<AilmentId, number>;
+  claimMaximums: Partial<Record<AilmentId, number>>;
 }
 
 export default function TriageFlow({ claimMaximums }: Props) {
@@ -75,7 +77,7 @@ export default function TriageFlow({ claimMaximums }: Props) {
     return computePool(nodeId);
   }, [nodeId, ailment, phase]);
 
-  const max = ailment ? claimMaximums[ailment] : 0;
+  const max = ailment ? claimMaximums[ailment] : undefined;
   const label = ailment ? AILMENT_LABELS[ailment] : "";
   const ruledOut = ALL_AILMENT_IDS.length - inPlay.size;
   const pct = Math.round((ruledOut / (ALL_AILMENT_IDS.length - 1)) * 100);
@@ -106,11 +108,15 @@ export default function TriageFlow({ claimMaximums }: Props) {
     const prev = stack[stack.length - 1];
     if (!prev) return;
     setStack((s) => s.slice(0, -1));
-    setTrail((t) => t.slice(0, -1));
     setPhase(prev.phase);
     setNodeId(prev.nodeId);
-    setAilment(null);
-    setFlagsHit([]);
+    // Back to a symptom question: drop its answer and what it led to. Later
+    // screens keep the chosen ailment, which they need in order to render.
+    if (recordsAnswer(prev)) {
+      setTrail((t) => t.slice(0, -1));
+      setAilment(null);
+      setFlagsHit([]);
+    }
   }
 
   function restart() {
@@ -134,11 +140,8 @@ export default function TriageFlow({ claimMaximums }: Props) {
     setIsSubmitting(true);
     try {
       const res = await createIntakeSession({
-        ailmentGroupCode: ailment || "",
-        trail: stack.map((s, i) => {
-          const node = NODES[s.nodeId];
-          return { question: node ? node.title : "Question", answer: trail[i] };
-        }),
+        ailmentGroupCode: ailment ? AILMENT_GROUP_CODES[ailment] : "",
+        trail: intakeTrail(stack, trail, (id) => NODES[id]?.title),
         priorCountSelfReport: priorCount === -1 ? null : priorCount,
         existingRxSelfReport: existingRx === "unsure" ? null : existingRx,
       });
@@ -159,7 +162,7 @@ export default function TriageFlow({ claimMaximums }: Props) {
   async function handleRedFlagReferral() {
     if (ailment) {
       await logTriageExit({
-        ailmentGroupCode: ailment,
+        ailmentGroupCode: AILMENT_GROUP_CODES[ailment],
         reason: "Red flags selected: " + flagsHit.join(", "),
       });
     }
@@ -167,7 +170,7 @@ export default function TriageFlow({ claimMaximums }: Props) {
   }
 
   const advisory =
-    (priorCount !== null && priorCount >= 0 && priorCount >= max) ||
+    (max !== undefined && priorCount !== null && priorCount >= 0 && priorCount >= max) ||
     existingRx === "refillable" ||
     existingRx === "other_prescriber";
 
@@ -665,7 +668,7 @@ export default function TriageFlow({ claimMaximums }: Props) {
               <div className={styles.noteCaution}>
                 <span className={styles.noteHead}>For the pharmacist</span>
                 <div className={styles.noteItem}>
-                  {priorCount !== null && priorCount >= 0 && priorCount >= max
+                  {max !== undefined && priorCount !== null && priorCount >= 0 && priorCount >= max
                     ? `Patient self-reports ${priorCount} prior assessment${priorCount === 1 ? "" : "s"
                     } — at or above the ${max}-per-year maximum. Check the clinical viewer before proceeding.`
                     : "Patient reports an existing prescription for this. Check whether it can be filled, adapted, or extended within scope — if it can, no claim."}

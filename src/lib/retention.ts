@@ -14,13 +14,14 @@
 /** Add whole calendar years to a date (Feb 29 rolls to Mar 1 in non-leap years). */
 export function addYears(d: Date, years: number): Date {
   const r = new Date(d);
-  r.setFullYear(r.getFullYear() + years);
+  r.setUTCFullYear(r.getUTCFullYear() + years);
   return r;
 }
 
 /**
  * retain_until = max( serviceDate + 10y , (dob + 18y) + 10y ).
- * Both inputs are treated as calendar dates.
+ * Both inputs are calendar dates at UTC midnight, so all math is in UTC: local
+ * time would make some records expire a day early west of Greenwich.
  */
 export function computeRetainUntil(serviceDate: Date, dob: Date): Date {
   const tenFromService = addYears(serviceDate, 10);
