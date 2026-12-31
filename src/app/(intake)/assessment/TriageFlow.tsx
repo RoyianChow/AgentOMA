@@ -14,6 +14,7 @@ import {
   type TriageOption,
 } from "@/config/triage";
 import { AILMENT_GROUP_CODES } from "@/config/ailment-group-codes";
+import { intakeTrail, recordsAnswer } from "@/lib/intake-history";
 import { createIntakeSession, logTriageExit } from "./actions";
 import styles from "./TriageFlow.module.css";
 
@@ -107,11 +108,15 @@ export default function TriageFlow({ claimMaximums }: Props) {
     const prev = stack[stack.length - 1];
     if (!prev) return;
     setStack((s) => s.slice(0, -1));
-    setTrail((t) => t.slice(0, -1));
     setPhase(prev.phase);
     setNodeId(prev.nodeId);
-    setAilment(null);
-    setFlagsHit([]);
+    // Back to a symptom question: drop its answer and what it led to. Later
+    // screens keep the chosen ailment, which they need in order to render.
+    if (recordsAnswer(prev)) {
+      setTrail((t) => t.slice(0, -1));
+      setAilment(null);
+      setFlagsHit([]);
+    }
   }
 
   function restart() {
@@ -136,10 +141,7 @@ export default function TriageFlow({ claimMaximums }: Props) {
     try {
       const res = await createIntakeSession({
         ailmentGroupCode: ailment ? AILMENT_GROUP_CODES[ailment] : "",
-        trail: stack.map((s, i) => {
-          const node = NODES[s.nodeId];
-          return { question: node ? node.title : "Question", answer: trail[i] };
-        }),
+        trail: intakeTrail(stack, trail, (id) => NODES[id]?.title),
         priorCountSelfReport: priorCount === -1 ? null : priorCount,
         existingRxSelfReport: existingRx === "unsure" ? null : existingRx,
       });
