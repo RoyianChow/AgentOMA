@@ -14,7 +14,10 @@ vi.mock("@/lib/db", async () => {
   return { db };
 });
 
+import { AILMENT_GROUP_CODES } from "@/config/ailment-group-codes";
+import { ALL_AILMENT_IDS } from "@/config/triage";
 import { makeTestDb, resetOperationalTables, type TestDb } from "@/lib/db/test/harness";
+import { AILMENT_GROUPS } from "@/lib/reference/minor-ailment-reference";
 
 const PHARMACY_ID = "00000000-0000-0000-0000-000000000000";
 let db: TestDb;
@@ -101,6 +104,23 @@ describe("createIntakeSession (patient-phone handoff)", () => {
         id: PHARMACY_ID,
         storeName: "Intake Test Pharmacy",
       });
+    }
+  });
+
+  it("accepts every ailment code the patient's phone can send", async () => {
+    const { createIntakeSession } = await import("../actions");
+    for (const id of ALL_AILMENT_IDS) {
+      const res = await createIntakeSession({ ...baseInput(), ailmentGroupCode: AILMENT_GROUP_CODES[id] });
+      expect(res.success, id).toBe(true);
+    }
+  });
+
+  it("reads every category's claim limit from the seeded reference table", async () => {
+    const { getClaimMaximums } = await import("@/lib/reference/claim-maximums");
+    const maximums = await getClaimMaximums("2026-12-31");
+    for (const id of ALL_AILMENT_IDS) {
+      const group = AILMENT_GROUPS.find((row) => row.code === AILMENT_GROUP_CODES[id]);
+      expect(maximums[id], id).toBe(group?.maxClaimsPer365Days);
     }
   });
 });

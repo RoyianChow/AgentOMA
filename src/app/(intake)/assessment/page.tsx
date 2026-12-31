@@ -1,5 +1,5 @@
 import TriageFlow from "./TriageFlow";
-import { getClaimMaximums } from "@/config/ailment-reference";
+import { getClaimMaximums } from "@/lib/reference/claim-maximums";
 import { resolvePharmacy } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -11,10 +11,6 @@ export const dynamic = "force-dynamic";
  * flow and resolves the one configured pharmacy. The legacy
  * /assessment?pharmacy=<uuid> query remains accepted, but it cannot select or
  * switch a tenant. Missing server configuration renders a safe stop.
- *
- * TODO(reference tables): once `ailment_group` is seeded, replace
- * getClaimMaximums() with a DB query filtered on effective_date, so a future
- * EO Notice revision doesn't require a deploy.
  *
  * The client flow below collects NO PHI — no name, no date of birth, no health
  * card number. It produces a self-reported symptom profile only. Identity is
@@ -66,7 +62,7 @@ export default async function AssessmentPage({
     );
   }
 
-  const claimMaximums = getClaimMaximums();
+  const claimMaximums = await getClaimMaximums(new Date().toISOString().slice(0, 10));
 
   return <TriageFlow claimMaximums={claimMaximums} />;
 }
